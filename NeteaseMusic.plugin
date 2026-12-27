@@ -1,0 +1,57 @@
+#!name = 网易云音乐去广告&增强
+#!desc = 开屏/首页Banner/免流弹窗/会员投放卡拦截（zbsdsb v2）+ 界面净化与底栏/首页模块隐藏开关（fmz200 wyy.js）。需开启 MITM 并信任证书。注意与 fmz200 大合集的网易云部分重复，二选一即可。
+#!author = dalalm777 (merged)
+#!loon_version = 3.2.4
+#!date = 2026-12-28
+
+[Argument]
+MY = switch,true,tag=[隐藏底部]漫游标签
+DT = switch,false,tag=[隐藏底部]笔记标签
+FX = switch,true,tag=[隐藏底部]发现标签
+PRGG = switch,true,tag=[隐藏首页]问候语
+PRRK = switch,false,tag=[隐藏首页]排行榜
+PRDRD = switch,false,tag=[隐藏首页]每日推荐
+PRSCVPT = switch,false,tag=[隐藏首页]推荐歌单
+PRST = switch,false,tag=[隐藏首页]最近常听
+PRRR = switch,true,tag=[隐藏首页]雷达歌单
+HMPR = switch,false,tag=[隐藏首页]音乐合伙人
+PRMST = switch,true,tag=[隐藏首页]推荐专属歌单
+PRCN = switch,true,tag=[隐藏首页]你的专属歌单
+
+[Rule]
+DOMAIN, iadmusicmat.music.126.net, REJECT
+DOMAIN, iadmusicmatvideo.music.126.net, REJECT
+DOMAIN, iadmat.nosdn.127.net, REJECT
+DOMAIN, iadmatapk.nosdn.127.net, REJECT
+DOMAIN, iad.g.163.com, REJECT
+DOMAIN, iad.service.163.org, REJECT
+DOMAIN, bdlog.tanx.com, REJECT
+DOMAIN, httpdns.music.163.com, REJECT
+DOMAIN, httpdns.n.netease.com, REJECT
+
+[Rewrite]
+# 开屏 / 广告配置
+https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/ad reject-dict
+# 运营商免流弹窗
+https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/sp\/flow\/popup reject-dict
+# 会员投放卡
+https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/delivery\/(batch-deliver|deliver) reject-dict
+
+[Script]
+# 首页推荐 Banner / 坑位广告清洗
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/(page\/rcmd\/resource\/show|position\/show\/resource) script-path=https://raw.githubusercontent.com/IU19930516YPF/Loon-AdBlock/main/script/NeteaseCloudMusic_ads_v2.js, requires-body=true, binary-body-mode=true, timeout=20, tag=网易云首页广告清洗
+# 评论区/播放页小提示、乐迷星评图标去除
+response if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js") with tag="网易云评论净化", timeout=20, requires_body=true, binary_body_mode=true
+# 底栏标签隐藏
+response if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/tab/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js", {${MY}, ${DT}, ${FX}}) with tag="网易云底栏", timeout=20, requires_body=true, binary_body_mode=true
+# 首页模块隐藏
+response if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh))/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js", {${PRGG}, ${PRRK}, ${PRDRD}, ${PRSCVPT}, ${PRST}, ${PRRR}, ${HMPR}, ${PRMST}, ${PRCN}}) with tag="网易云首页", timeout=20, requires_body=true, binary_body_mode=true
+# 发现页净化
+response if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/page\/discovery\/resource\/show/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js") with tag="网易云发现页", timeout=20, requires_body=true, binary_body_mode=true
+# 我的页广告条
+response if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js") with tag="网易云我的页", timeout=20, requires_body=true, binary_body_mode=true
+# 显示未关注你
+response if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js") with tag="网易云关注状态", timeout=20, requires_body=true, binary_body_mode=true
+
+[MitM]
+hostname = ipv4.music.163.com, interface.music.163.com, interface1.music.163.com, interface3.music.163.com, interface9.music.163.com
