@@ -102,13 +102,6 @@ DOMAIN-SUFFIX,duck.ai
 DOMAIN-SUFFIX,cohere.com
 DOMAIN-SUFFIX,ai21.com
 DOMAIN-SUFFIX,aleph-alpha.com
-DOMAIN-SUFFIX,deepseek.com
-DOMAIN-SUFFIX,moonshot.ai
-DOMAIN-SUFFIX,kimi.com
-DOMAIN-SUFFIX,qwen.ai
-DOMAIN-SUFFIX,z.ai
-DOMAIN-SUFFIX,minimax.io
-DOMAIN-SUFFIX,stepfun.com
 
 # > Coding AI
 DOMAIN-SUFFIX,codeium.com
@@ -129,14 +122,11 @@ DOMAIN-SUFFIX,bito.ai
 DOMAIN-SUFFIX,codegpt.co
 DOMAIN-SUFFIX,amazonq.aws
 DOMAIN-SUFFIX,kiro.dev
-DOMAIN-SUFFIX,trae.ai
 DOMAIN-SUFFIX,zed.dev
 
 # > Image / Video / Audio
 DOMAIN-SUFFIX,pika.art
 DOMAIN-SUFFIX,lumalabs.ai
-DOMAIN-SUFFIX,klingai.com
-DOMAIN-SUFFIX,hailuoai.video
 DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,ideogram.ai
@@ -166,7 +156,6 @@ DOMAIN-SUFFIX,lambda.ai
 DOMAIN-SUFFIX,runpod.io
 DOMAIN-SUFFIX,vast.ai
 DOMAIN-SUFFIX,novita.ai
-DOMAIN-SUFFIX,siliconflow.com
 DOMAIN-SUFFIX,ollama.com
 DOMAIN-SUFFIX,lmstudio.ai
 DOMAIN-SUFFIX,jan.ai
