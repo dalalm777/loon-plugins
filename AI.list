@@ -1,9 +1,9 @@
 # NAME: AI
 # AUTHOR: dalalm777 (merged from blackmatrix7/ios_rule_script + manual additions)
 # UPDATED: 2026-12-27
-# OpenAI / Claude / Gemini / Copilot from blackmatrix7, plus common AI services
+# Mainstream overseas AI services
 
-# > OpenAI
+# > blackmatrix7 merged (OpenAI/Claude/Gemini/Copilot)
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,openai-api.arkoselabs.com
@@ -36,16 +36,9 @@ DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-KEYWORD,openai
-IP-ASN,20473,no-resolve
-IP-CIDR,24.199.123.28/32,no-resolve
-IP-CIDR,64.23.132.171/32,no-resolve
-
-# > Claude
 DOMAIN,cdn.usefathom.com
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
-
-# > Gemini
 DOMAIN,ai.google.dev
 DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,makersuite.google.com
@@ -59,8 +52,6 @@ DOMAIN-SUFFIX,apis.google.com
 DOMAIN-KEYWORD,colab
 DOMAIN-KEYWORD,developerprofiles
 DOMAIN-KEYWORD,generativelanguage
-
-# > Copilot
 DOMAIN,api.msn.com
 DOMAIN,api.statsig.com
 DOMAIN,assets.msn.com
@@ -80,9 +71,6 @@ DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io
 DOMAIN-SUFFIX,challenges.cloudflare.com
 DOMAIN-SUFFIX,edgeservices.bing.com
 DOMAIN-KEYWORD,openaicom-api
-IP-ASN,14061,no-resolve
-
-# > Others
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,poe.com
 DOMAIN-SUFFIX,x.ai
@@ -102,3 +90,146 @@ DOMAIN-SUFFIX,together.ai
 DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,deepinfra.com
 DOMAIN-SUFFIX,replicate.com
+
+# > Chatbots / LLM
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,pi.ai
+DOMAIN-SUFFIX,you.com
+DOMAIN-SUFFIX,phind.com
+DOMAIN-SUFFIX,kagi.com
+DOMAIN-SUFFIX,duck.ai
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,ai21.com
+DOMAIN-SUFFIX,aleph-alpha.com
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,moonshot.ai
+DOMAIN-SUFFIX,kimi.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,z.ai
+DOMAIN-SUFFIX,minimax.io
+DOMAIN-SUFFIX,stepfun.com
+
+# > Coding AI
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,tabnine.com
+DOMAIN-SUFFIX,sourcegraph.com
+DOMAIN-SUFFIX,replit.com
+DOMAIN-SUFFIX,v0.dev
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,bolt.new
+DOMAIN-SUFFIX,stackblitz.com
+DOMAIN-SUFFIX,aider.chat
+DOMAIN-SUFFIX,continue.dev
+DOMAIN-SUFFIX,augmentcode.com
+DOMAIN-SUFFIX,devin.ai
+DOMAIN-SUFFIX,cognition.ai
+DOMAIN-SUFFIX,sweep.dev
+DOMAIN-SUFFIX,bito.ai
+DOMAIN-SUFFIX,codegpt.co
+DOMAIN-SUFFIX,amazonq.aws
+DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,zed.dev
+
+# > Image / Video / Audio
+DOMAIN-SUFFIX,pika.art
+DOMAIN-SUFFIX,lumalabs.ai
+DOMAIN-SUFFIX,klingai.com
+DOMAIN-SUFFIX,hailuoai.video
+DOMAIN-SUFFIX,sora.com
+DOMAIN-SUFFIX,stability.ai
+DOMAIN-SUFFIX,ideogram.ai
+DOMAIN-SUFFIX,leonardo.ai
+DOMAIN-SUFFIX,firefly.adobe.com
+DOMAIN-SUFFIX,udio.com
+DOMAIN-SUFFIX,descript.com
+DOMAIN-SUFFIX,heygen.com
+DOMAIN-SUFFIX,synthesia.io
+DOMAIN-SUFFIX,d-id.com
+DOMAIN-SUFFIX,krea.ai
+DOMAIN-SUFFIX,magnific.ai
+DOMAIN-SUFFIX,topazlabs.com
+DOMAIN-SUFFIX,invideo.io
+DOMAIN-SUFFIX,fliki.ai
+DOMAIN-SUFFIX,murf.ai
+DOMAIN-SUFFIX,play.ht
+DOMAIN-SUFFIX,resemble.ai
+DOMAIN-SUFFIX,wellsaidlabs.com
+
+# > AI platforms / API
+DOMAIN-SUFFIX,fireworks.ai
+DOMAIN-SUFFIX,anyscale.com
+DOMAIN-SUFFIX,modal.com
+DOMAIN-SUFFIX,baseten.co
+DOMAIN-SUFFIX,lambda.ai
+DOMAIN-SUFFIX,runpod.io
+DOMAIN-SUFFIX,vast.ai
+DOMAIN-SUFFIX,novita.ai
+DOMAIN-SUFFIX,siliconflow.com
+DOMAIN-SUFFIX,ollama.com
+DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,jan.ai
+DOMAIN-SUFFIX,gpt4all.io
+DOMAIN-SUFFIX,build.nvidia.com
+DOMAIN-SUFFIX,cerebras.ai
+DOMAIN-SUFFIX,sambanova.ai
+DOMAIN-SUFFIX,tenstorrent.com
+DOMAIN-SUFFIX,graphcore.ai
+
+# > Search / Research
+DOMAIN-SUFFIX,elicit.com
+DOMAIN-SUFFIX,consensus.app
+DOMAIN-SUFFIX,scite.ai
+DOMAIN-SUFFIX,semantic-scholar.org
+DOMAIN-SUFFIX,semanticscholar.org
+DOMAIN-SUFFIX,explainpaper.com
+DOMAIN-SUFFIX,humata.ai
+DOMAIN-SUFFIX,chatpdf.com
+DOMAIN-SUFFIX,askyourpdf.com
+
+# > Productivity / Writing
+DOMAIN-SUFFIX,jasper.ai
+DOMAIN-SUFFIX,copy.ai
+DOMAIN-SUFFIX,writesonic.com
+DOMAIN-SUFFIX,mem.ai
+DOMAIN-SUFFIX,reflect.app
+DOMAIN-SUFFIX,fireflies.ai
+DOMAIN-SUFFIX,otter.ai
+DOMAIN-SUFFIX,fathom.video
+DOMAIN-SUFFIX,grain.com
+DOMAIN-SUFFIX,tldv.io
+DOMAIN-SUFFIX,krisp.ai
+DOMAIN-SUFFIX,gamma.app
+DOMAIN-SUFFIX,tome.app
+DOMAIN-SUFFIX,beautiful.ai
+
+# > AI agents / Automation
+DOMAIN-SUFFIX,n8n.io
+DOMAIN-SUFFIX,dify.ai
+DOMAIN-SUFFIX,flowiseai.com
+DOMAIN-SUFFIX,langchain.com
+DOMAIN-SUFFIX,langsmith.com
+DOMAIN-SUFFIX,llamaindex.ai
+DOMAIN-SUFFIX,pinecone.io
+DOMAIN-SUFFIX,weaviate.io
+DOMAIN-SUFFIX,qdrant.tech
+DOMAIN-SUFFIX,chroma.com
+DOMAIN-SUFFIX,crewai.com
+DOMAIN-SUFFIX,autogpt.net
+DOMAIN-SUFFIX,agentgpt.reworkd.ai
+DOMAIN-SUFFIX,browserbase.com
+DOMAIN-SUFFIX,e2b.dev
+DOMAIN-SUFFIX,daytona.io
+
+# > Voice / Avatar
+DOMAIN-SUFFIX,vapi.ai
+DOMAIN-SUFFIX,retellai.com
+DOMAIN-SUFFIX,bland.ai
+DOMAIN-SUFFIX,playai.com
+DOMAIN-SUFFIX,hume.ai
+DOMAIN-SUFFIX,cartesia.ai
+DOMAIN-SUFFIX,deepgram.com
+DOMAIN-SUFFIX,assemblyai.com
+DOMAIN-SUFFIX,whisper.ai
+
