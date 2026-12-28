@@ -21,4 +21,4 @@ DOMAIN, code-push-server-api.starcharge.com, REJECT
 http-response ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/system\/systemInfo script-path=https://raw.githubusercontent.com/dalalm777/loon-plugins/main/starcharge_clean.js, requires-body=true, timeout=15, tag=星星充电弹窗净化
 
 [MitM]
-hostname = gateway.starcharge.com, osmp-web.starcharge.com
+hostname = gateway.starcharge.com, osmp-web.starcharge.com, -*.qinlinkeji.com, -*.qinlinad.com
