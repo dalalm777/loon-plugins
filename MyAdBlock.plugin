@@ -16,6 +16,9 @@ DOMAIN, code-push-server-api.starcharge.com, REJECT
 ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/advertisement\/ reject-dict
 ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/activity\/official\/ reject-dict
 
+[Script]
+http-response ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/system\/systemInfo script-path=https://raw.githubusercontent.com/dalalm777/loon-plugins/main/starcharge_clean.js, requires-body=true, timeout=15, tag=星星充电弹窗净化
+
 [MitM]
 ^https?:\/\/osmp-web\.starcharge\.com\/v2\/marketing\/ reject-dict
 
