@@ -1,0 +1,7 @@
+#!name=亲邻开门去广告
+#!desc=拦截亲邻广告素材域名 qinlinad.com（支付宝小程序弹窗广告）
+#!author=dalalm777
+#!homepage=https://github.com/dalalm777/loon-plugins
+
+[Rule]
+DOMAIN-SUFFIX, qinlinad.com, REJECT
