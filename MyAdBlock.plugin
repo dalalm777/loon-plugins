@@ -5,8 +5,6 @@
 
 [Rule]
 DOMAIN-SUFFIX, qinlinad.com, REJECT
-DOMAIN, mall-dsp2.qinlinkeji.com, REJECT
-DOMAIN, mallapi2.qinlinkeji.com, REJECT
 DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
 DOMAIN-SUFFIX, shujupie.com, REJECT
 DOMAIN, activity-h5.starcharge.com, REJECT
