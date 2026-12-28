@@ -6,3 +6,4 @@
 [Rule]
 DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
 DOMAIN-SUFFIX, shujupie.com, REJECT
+DOMAIN, activity-h5.starcharge.com, REJECT
