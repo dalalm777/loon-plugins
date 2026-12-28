@@ -10,6 +10,3 @@ DOMAIN-SUFFIX, qinlinad.com, REJECT
 DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
 DOMAIN-SUFFIX, shujupie.com, REJECT
 DOMAIN, activity-h5.starcharge.com, REJECT
-# 一汽丰田（运营/广告接口，抓包推测）
-DOMAIN, bp.ftms.com.cn, REJECT
-DOMAIN, newsuperapp.ftms.com.cn, REJECT
