@@ -1,0 +1,8 @@
+#!name=星星充电去广告
+#!desc=拦截星星充电小程序广告域名（抓包确认：一点灵犀/数据派广告接口）
+#!author=dalalm777
+#!homepage=https://github.com/dalalm777/loon-plugins
+
+[Rule]
+DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
+DOMAIN-SUFFIX, shujupie.com, REJECT
