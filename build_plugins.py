@@ -17,12 +17,19 @@ Usage: python3 build_plugins.py [--offline]
 """
 import re
 import sys
+import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 AWAVENUE_URL = "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Loon.module"
 FMZ200_URL = "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin"
+# Referenced scripts are mirrored into scripts/ and served via jsDelivr:
+# Loon on-device downloads from github.com/raw.githubusercontent.com time out.
+SCRIPT_CDN_BASE = "https://cdn.jsdelivr.net/gh/dalalm777/loon-plugins@main/scripts/"
+# script resources appear as script-path=URL, script("URL") and jq_file("URL")
+SCRIPT_URL_RE = re.compile(r"https?://[^\s\"',)]+\.(?:js|jq)(?:\?[^\s\"',)]*)?")
 
 # app name -> section-title aliases (fmz200 sections are marked `# > App名`)
 # exact fmz200 section titles per app (prefix matching would pull in
@@ -51,12 +58,56 @@ APPS = {
 ALIASES = [a for v in APPS.values() for a in v]
 
 
-def download(url: str) -> str:
+def download_bytes(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "loon-plugins-sync"})
     with urllib.request.urlopen(req, timeout=60) as r:
         if r.status != 200:
             raise SystemExit(f"download failed {r.status}: {url}")
-        return r.read().decode("utf-8", errors="replace")
+        return r.read()
+
+
+def download(url: str) -> str:
+    return download_bytes(url).decode("utf-8", errors="replace")
+
+
+def mirror_scripts(text: str, offline: bool) -> str:
+    """Download every referenced .js/.jq script into scripts/ and rewrite
+    its URL to the jsDelivr mirror of this repo. Basename collisions get an
+    owner prefix (e.g. fmz200_weibo_main.js vs zmqcherish_weibo_main.js).
+    Offline: reuse existing scripts/ files, download only missing ones.
+    Fails loudly listing every failed download."""
+    urls = sorted(set(SCRIPT_URL_RE.findall(text)))
+    # already-mirrored URLs need no work
+    urls = [u for u in urls if not u.startswith(SCRIPT_CDN_BASE)]
+    if not urls:
+        return text
+    basenames = Counter(urllib.parse.urlparse(u).path.rsplit("/", 1)[-1] for u in urls)
+    scripts_dir = BASE / "scripts"
+    scripts_dir.mkdir(exist_ok=True)
+    failures = []
+    for url in urls:
+        path = urllib.parse.urlparse(url).path
+        basename = path.rsplit("/", 1)[-1]
+        if basenames[basename] > 1:
+            owner = path.strip("/").split("/")[0]
+            basename = f"{owner}_{basename}"
+        dest = scripts_dir / basename
+        if offline and dest.exists() and dest.stat().st_size > 0:
+            pass
+        else:
+            try:
+                data = download_bytes(url)
+                if not data:
+                    raise ValueError("empty response")
+                dest.write_bytes(data)
+            except Exception as e:  # collect all, report together
+                failures.append(f"{url}: {e}")
+                continue
+        text = text.replace(url, SCRIPT_CDN_BASE + basename)
+    if failures:
+        raise SystemExit("script mirror download failures:\n" + "\n".join(failures))
+    print(f"mirrored {len(urls)} scripts into scripts/")
+    return text
 
 
 def parse_sections(text: str) -> dict:
@@ -216,6 +267,7 @@ def main():
             ("MitM", merge_mitm(slim["mitm"], custom.get("mitm", []))),
         ],
     )
+    app_plugin = mirror_scripts(app_plugin, offline)
 
     (BASE / "RulesBlocker.plugin").write_text(rules_plugin, encoding="utf-8")
     (BASE / "AppAdBlock.plugin").write_text(app_plugin, encoding="utf-8")
