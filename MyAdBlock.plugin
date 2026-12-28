@@ -16,4 +16,7 @@ DOMAIN, activity-h5.starcharge.com, REJECT
 ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/activity\/official\/ reject-dict
 
 [MitM]
-hostname = gateway.starcharge.com
+^https?:\/\/osmp-web\.starcharge\.com\/v2\/marketing\/ reject-dict
+
+[MitM]
+hostname = gateway.starcharge.com, osmp-web.starcharge.com
