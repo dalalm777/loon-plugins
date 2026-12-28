@@ -1,0 +1,15 @@
+#!name=自用去广告合集
+#!desc=亲邻开门/星星充电/一汽丰田广告域名拦截（抓包确认）
+#!author=dalalm777
+#!homepage=https://github.com/dalalm777/loon-plugins
+
+[Rule]
+# 亲邻开门（支付宝小程序弹窗）
+DOMAIN-SUFFIX, qinlinad.com, REJECT
+# 星星充电（小程序第三方广告+活动页）
+DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
+DOMAIN-SUFFIX, shujupie.com, REJECT
+DOMAIN, activity-h5.starcharge.com, REJECT
+# 一汽丰田（运营/广告接口，抓包推测）
+DOMAIN, bp.ftms.com.cn, REJECT
+DOMAIN, newsuperapp.ftms.com.cn, REJECT
