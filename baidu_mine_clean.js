@@ -1,6 +1,6 @@
 // 百度地图「我的」页增强净化：移除天天领钱/出行保/借钱/星光伙伴/星星福利社等推广模块
 const KEYWORDS = ["天天领钱", "出行保", "借钱", "极速借款", "星光伙伴", "星星福利社", "立即赚钱", "免费领取", "最高可借", "最高保额"];
-const BAD_KEYS = new Set(["gold", "finance", "gold_coin_card", "new_user_act", "new_user_entrance", "corner_marks"]);
+const BAD_KEYS = new Set(["gold", "finance", "gold_coin_card", "new_user_act", "new_user_entrance", "corner_marks", "finance_card", "loan", "insurance", "borrow", "credit"]);
 
 function isBad(node) {
   if (!node || typeof node !== "object") return false;
