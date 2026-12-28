@@ -48,6 +48,36 @@ def main():
                   f"# UPDATED: {today}\n# TOTAL: {len(rules)}\n")
         (OUT / f"{name}.list").write_text(header + "\n".join(rules) + "\n")
         print(f"{name}.list: {len(rules)} rules (geosite:{cat})")
+    # China: common Chinese app/company geosite categories merged (domain direct,
+    # complements GEOIP which misses CN domains resolving to overseas CDN IPs).
+    # Full geosite:cn is ~108k lines, too heavy; this stays a few thousand.
+    china_cats = ["alibaba", "tencent", "baidu", "bytedance", "jd", "meituan",
+                  "didi", "netease", "bilibili", "xiaohongshu", "zhihu",
+                  "pinduoduo", "amap", "category-social-media-cn",
+                  "weibo", "12306", "china-railway", "alipay", "taobao"]
+    china_rules, used = set(), []
+    for cat in china_cats:
+        try:
+            rules = convert(fetch(cat))
+        except Exception as e:
+            print(f"China: skip geosite:{cat} ({e})")
+            continue
+        if not rules:
+            print(f"China: skip geosite:{cat} (empty)")
+            continue
+        used.append(cat)
+        china_rules.update(rules)
+    # Manual additions for categories MetaCubeX lacks.
+    china_rules.update({"DOMAIN-SUFFIX,weibo.com", "DOMAIN-SUFFIX,12306.cn"})
+    china_rules = sorted(china_rules)
+    if len(china_rules) < 500:
+        print(f"FAIL China: only {len(china_rules)} rules", file=sys.stderr)
+        return 1
+    header = (f"# NAME: China\n# SOURCE: MetaCubeX/meta-rules-dat geosite:"
+              f"{','.join(used)} + manual weibo.com,12306.cn\n"
+              f"# UPDATED: {today}\n# TOTAL: {len(china_rules)}\n")
+    (OUT / "China.list").write_text(header + "\n".join(china_rules) + "\n")
+    print(f"China.list: {len(china_rules)} rules (geosite:{','.join(used)})")
     # CN: geosite:cn is ~108k domains; GEOIP is the sane equivalent (matches old GEOIP_CN).
     (OUT / "CN.list").write_text(
         f"# NAME: CN\n# SOURCE: GEOIP (geosite:cn too large for Loon)\n# UPDATED: {today}\nGEOIP,cn\n")
