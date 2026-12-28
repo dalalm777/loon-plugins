@@ -10,3 +10,9 @@ DOMAIN-SUFFIX, qinlinad.com, REJECT
 DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
 DOMAIN-SUFFIX, shujupie.com, REJECT
 DOMAIN, activity-h5.starcharge.com, REJECT
+
+[Rewrite]
+^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/advertisement\/ reject-dict
+
+[MitM]
+hostname = gateway.starcharge.com
