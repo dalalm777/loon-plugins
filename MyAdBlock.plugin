@@ -13,6 +13,7 @@ DOMAIN, activity-h5.starcharge.com, REJECT
 DOMAIN, code-push-server-api.starcharge.com, REJECT
 
 [Rewrite]
+^https?:\/\/[^/]+\/app-bff\/v1\/openScreenPicture\/getUsingData reject-dict
 ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/advertisement\/ reject-dict
 ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/activity\/official\/ reject-dict
 ^https?:\/\/osmp-web\.starcharge\.com\/v2\/marketing\/ reject-dict
