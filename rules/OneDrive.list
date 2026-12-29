@@ -1,10 +1,13 @@
 # NAME: OneDrive
-# SOURCE: MetaCubeX/meta-rules-dat geosite:onedrive
-# UPDATED: 2026-12-28
-# TOTAL: 11
+# SOURCE: MetaCubeX/meta-rules-dat geosite:onedrive + manual
+# UPDATED: 2026-12-29
+# TOTAL: 16
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,1drv.ms
 DOMAIN-SUFFIX,livefilestore.com
+DOMAIN-SUFFIX,microsoftonline.com
+DOMAIN-SUFFIX,office.com
+DOMAIN-SUFFIX,office365.com
 DOMAIN-SUFFIX,onedrive.co
 DOMAIN-SUFFIX,onedrive.co.uk
 DOMAIN-SUFFIX,onedrive.com
@@ -12,4 +15,6 @@ DOMAIN-SUFFIX,onedrive.eu
 DOMAIN-SUFFIX,onedrive.live.com
 DOMAIN-SUFFIX,onedrive.net
 DOMAIN-SUFFIX,onedrive.org
+DOMAIN-SUFFIX,sharepoint.com
+DOMAIN-SUFFIX,sharepointonline.com
 DOMAIN-SUFFIX,storage.live.com
