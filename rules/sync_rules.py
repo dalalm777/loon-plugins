@@ -31,7 +31,7 @@ MAP = {
     "WeChat": (["tencent"], 100, (), ()),  # no geosite:wechat; tencent covers WeChat/QQ
     # Common overseas services unified under the Google/AIs rule so GitHub and
     # Telegram do not fall through to DIRECT lists or FINAL by accident.
-    "Google": (["google", "github", "telegram"], 100, (), ()),
+    "Global": (["google", "github", "telegram"], 100, (), ()),
     "YouTube": (["youtube"], 50, (), ()),
     "Proxy": (["geolocation-!cn"], 1000, (), ()),  # non-CN sites -> proxy
 }
