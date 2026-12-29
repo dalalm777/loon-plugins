@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: MetaCubeX/meta-rules-dat geosite:alibaba,tencent,baidu,bytedance,jd,meituan,didi,netease,bilibili,xiaohongshu,zhihu,pinduoduo,amap,category-social-media-cn + manual weibo.com,12306.cn
-# UPDATED: 2026-12-28
-# TOTAL: 2758
+# UPDATED: 2026-12-29
+# TOTAL: 2760
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,ads3-normal-hl.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
@@ -648,7 +648,9 @@ DOMAIN-SUFFIX,cainiaoyizhan.com
 DOMAIN-SUFFIX,caiyu.com
 DOMAIN-SUFFIX,capcut.cn
 DOMAIN-SUFFIX,capcut.com
+DOMAIN-SUFFIX,capcutapi.com
 DOMAIN-SUFFIX,capcutcdn-us.com
+DOMAIN-SUFFIX,capcutstatic.com
 DOMAIN-SUFFIX,cb.baidu.com
 DOMAIN-SUFFIX,cbjs.baidu.com
 DOMAIN-SUFFIX,ccs.umeng.com
