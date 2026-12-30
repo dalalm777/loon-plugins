@@ -1,7 +1,7 @@
-# NAME: Global
+# NAME: GG-GH-TG
 # SOURCE: MetaCubeX/meta-rules-dat geosite:google,github,telegram
-# UPDATED: 2026-12-29
-# TOTAL: 1049
+# UPDATED: 2026-12-30
+# TOTAL: 1050
 DOMAIN,2mdn-cn.net
 DOMAIN,2mdn.net
 DOMAIN,admob-cn.com
@@ -419,6 +419,7 @@ DOMAIN-SUFFIX,google-analytics.com
 DOMAIN-SUFFIX,google-syndication.com
 DOMAIN-SUFFIX,google.ad
 DOMAIN-SUFFIX,google.ae
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,google.al
 DOMAIN-SUFFIX,google.am
 DOMAIN-SUFFIX,google.as
