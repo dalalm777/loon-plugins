@@ -1,6 +1,6 @@
 # NAME: YouTube
 # SOURCE: MetaCubeX/meta-rules-dat geosite:youtube
-# UPDATED: 2026-12-29
+# UPDATED: 2026-12-30
 # TOTAL: 194
 DOMAIN,jnn-pa.googleapis.com
 DOMAIN,wide-youtube.l.google.com
