@@ -1,5 +1,5 @@
 #!name=常用App去广告合集
-#!desc=fmz200常用App精简提取 + 自用规则（星星充电；亲邻开门已拆独立插件），GitHub Actions每日自动同步上游
+#!desc=fmz200常用App精简提取 + 自用规则（亲邻开门/星星充电），GitHub Actions每日自动同步上游
 #!author=奶思[https://github.com/fmz200], dalalm777
 #!icon=https://raw.githubusercontent.com/dalalm777/loon-plugins/main/icons/AppAdBlock.png
 #!homepage=https://github.com/dalalm777/loon-plugins
@@ -198,7 +198,7 @@ IP-CIDR, 103.41.167.237/32, REJECT, no-resolve
 IP-CIDR6, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, REJECT, no-resolve
 
 
-# > 自用规则（星星充电；亲邻开门已拆独立插件）
+# > 自用规则（亲邻开门/星星充电）
 DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
 DOMAIN-SUFFIX, shujupie.com, REJECT
 DOMAIN, activity-h5.starcharge.com, REJECT
