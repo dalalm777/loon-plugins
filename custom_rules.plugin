@@ -1,12 +1,9 @@
 #!name=自用规则（自定义覆盖层）
-#!desc=亲邻开门/星星充电广告拦截（抓包确认）。自定义覆盖层：由 build_plugins.py 合并进 AppAdBlock.plugin，上游同步不会覆盖本文件
+#!desc=星星充电广告拦截（抓包确认；亲邻开门已拆为独立插件 QinlinAdBlock.plugin）。自定义覆盖层：由 build_plugins.py 合并进 AppAdBlock.plugin，上游同步不会覆盖本文件
 #!author=dalalm777
 #!homepage=https://github.com/dalalm777/loon-plugins
 
 [Rule]
-DOMAIN-SUFFIX, qinlinad.com, REJECT
-DOMAIN, mall-dsp2.qinlinkeji.com, REJECT
-DOMAIN, mallapi2.qinlinkeji.com, REJECT
 DOMAIN-SUFFIX, yidianlingyi.cn, REJECT
 DOMAIN-SUFFIX, shujupie.com, REJECT
 DOMAIN, activity-h5.starcharge.com, REJECT
@@ -21,4 +18,4 @@ DOMAIN, code-push-server-api.starcharge.com, REJECT
 http-response ^https?:\/\/gateway\.starcharge\.com\/apph5\/webApiV2\/system\/systemInfo script-path=https://raw.githubusercontent.com/dalalm777/loon-plugins/main/starcharge_clean.js, requires-body=true, timeout=15, tag=星星充电弹窗净化
 
 [MitM]
-hostname = gateway.starcharge.com, osmp-web.starcharge.com, -*.qinlinkeji.com, -*.qinlinad.com
+hostname = gateway.starcharge.com, osmp-web.starcharge.com
