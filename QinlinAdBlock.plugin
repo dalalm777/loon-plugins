@@ -1,5 +1,5 @@
 #!name=亲邻开门去广告
-#!desc=亲邻开门独立插件（2026-12-31 从常用App去广告合集拆出，可单独开关）：拦截广告素材域名 qinlinad.com 与商城广告域名，MITM 排除亲邻域名避免独立 App 因 SSL Pinning 网络异常。注意：Loon 配置里 MITM 主机名的全局 * 仍需手动删除，插件排除覆盖不了它。
+#!desc=亲邻开门独立插件（2026-12-31 从常用App去广告合集拆出，可单独开关）：拦截广告素材域名 qinlinad.com 与商城广告域名，亲邻业务域名强制 DIRECT 并排除 MITM，避免独立 App 开 Loon 时网络异常（2026-12-31 实测：MITM 全局 * 已不在，仍异常，疑业务域名被代理出境）。
 #!author=dalalm777
 #!homepage=https://github.com/dalalm777/loon-plugins
 #!tag=去广告, 亲邻开门, 自用
@@ -8,6 +8,7 @@
 DOMAIN-SUFFIX, qinlinad.com, REJECT
 DOMAIN, mall-dsp2.qinlinkeji.com, REJECT
 DOMAIN, mallapi2.qinlinkeji.com, REJECT
+DOMAIN-SUFFIX, qinlinkeji.com, DIRECT
 
 [MitM]
 hostname = -*.qinlinkeji.com, -*.qinlinad.com
