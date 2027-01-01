@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: MetaCubeX/meta-rules-dat geosite:alibaba,tencent,baidu,bytedance,jd,meituan,didi,netease,bilibili,xiaohongshu,zhihu,pinduoduo,amap,category-social-media-cn + manual weibo.com,12306.cn
-# UPDATED: 2026-12-31
-# TOTAL: 2774
+# UPDATED: 2027-01-01
+# TOTAL: 2784
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,ads3-normal-hl.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
@@ -883,6 +883,7 @@ DOMAIN-SUFFIX,didiaustralia.blog
 DOMAIN-SUFFIX,didichuxing.com
 DOMAIN-SUFFIX,didiglobal.com
 DOMAIN-SUFFIX,didimobility.co.jp
+DOMAIN-SUFFIX,didipayment.com.cn
 DOMAIN-SUFFIX,didistatic.com
 DOMAIN-SUFFIX,diditaxi.com.cn
 DOMAIN-SUFFIX,dig.bdurl.net
@@ -1219,6 +1220,7 @@ DOMAIN-SUFFIX,hoopchina.com.cn
 DOMAIN-SUFFIX,hotfix-api.aliyuncs.com
 DOMAIN-SUFFIX,hq-tracking.qq.com
 DOMAIN-SUFFIX,hr-welink.com
+DOMAIN-SUFFIX,hstong.com
 DOMAIN-SUFFIX,hsz71.cn
 DOMAIN-SUFFIX,htrace.wetvinfo.com
 DOMAIN-SUFFIX,huasheng.cn
@@ -1660,6 +1662,7 @@ DOMAIN-SUFFIX,mshare.cc
 DOMAIN-SUFFIX,mszdld.cn
 DOMAIN-SUFFIX,mszdld.com
 DOMAIN-SUFFIX,mszdld.net
+DOMAIN-SUFFIX,mt.cn
 DOMAIN-SUFFIX,mting.info
 DOMAIN-SUFFIX,mtrace.qq.com
 DOMAIN-SUFFIX,mtyun.com
@@ -1872,6 +1875,7 @@ DOMAIN-SUFFIX,qdmm.com
 DOMAIN-SUFFIX,qdwebim.com
 DOMAIN-SUFFIX,qeodns.com
 DOMAIN-SUFFIX,qeodns.net
+DOMAIN-SUFFIX,qiandai.com
 DOMAIN-SUFFIX,qianliaowang.com
 DOMAIN-SUFFIX,qianxun.com
 DOMAIN-SUFFIX,qidian.com
@@ -1893,6 +1897,7 @@ DOMAIN-SUFFIX,qiyukf.net.cn
 DOMAIN-SUFFIX,qlchat.com
 DOMAIN-SUFFIX,qlivecdn.com
 DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,qmail.com
 DOMAIN-SUFFIX,qpic.cn
 DOMAIN-SUFFIX,qq.cn.com
 DOMAIN-SUFFIX,qq.com
@@ -1937,6 +1942,7 @@ DOMAIN-SUFFIX,rongshuxia.com
 DOMAIN-SUFFIX,rs.sinajs.cn
 DOMAIN-SUFFIX,rsproxy.cn
 DOMAIN-SUFFIX,rtx.com.cn
+DOMAIN-SUFFIX,rtxapp.com
 DOMAIN-SUFFIX,ruguoapp.com
 DOMAIN-SUFFIX,rumt-sg.com
 DOMAIN-SUFFIX,rumt-us.com
@@ -2199,11 +2205,14 @@ DOMAIN-SUFFIX,tencentgames.com
 DOMAIN-SUFFIX,tencentid.com
 DOMAIN-SUFFIX,tencentidentity.com
 DOMAIN-SUFFIX,tencentmaas.com
+DOMAIN-SUFFIX,tencentmeeting.cn
+DOMAIN-SUFFIX,tencentmeeting.com
 DOMAIN-SUFFIX,tencentmiying.com
 DOMAIN-SUFFIX,tencentmusic.com
 DOMAIN-SUFFIX,tencentproxy.com
 DOMAIN-SUFFIX,tencentrio.com
 DOMAIN-SUFFIX,tencentstart.com
+DOMAIN-SUFFIX,tencentsuite.com
 DOMAIN-SUFFIX,tencenttid.com
 DOMAIN-SUFFIX,tencentwemeet.club
 DOMAIN-SUFFIX,tencentwepark.com
@@ -2632,6 +2641,7 @@ DOMAIN-SUFFIX,wxcloudrun.com
 DOMAIN-SUFFIX,wxgateway.com
 DOMAIN-SUFFIX,wxlivecdn.com
 DOMAIN-SUFFIX,wxmpurl.cn
+DOMAIN-SUFFIX,wxworklive.com
 DOMAIN-SUFFIX,xck31.cn
 DOMAIN-SUFFIX,xdrtc.com
 DOMAIN-SUFFIX,xflowedge.com
